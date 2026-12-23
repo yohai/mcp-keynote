@@ -49,7 +49,14 @@ For slides where "• text" is a single item, include that index directly.
 ## Requirements
 
 - **Accessibility permissions**: System Events must have accessibility access
-- **Keynote frontmost**: The app must be the active window
+- **Keynote frontmost**: The app must be the active window. The tools bring it forward
+  themselves, once per element, so **they steal focus from whatever the user is doing**.
+  Do not run them while the user is working on the machine: ask for a moment first and
+  batch every build of the deck into it, or leave the builds to the user.
+- **Build Order window closed**: while Keynote's floating Build Order window is open it
+  is `window 1`, and the tools fail with "Could not find the Animate inspector" (or
+  "Could not find effect popover"). Close it (it only exists while Keynote is in front)
+  and retry.
 - **~6 seconds per element**: UI scripting is slow
 - **Build Order**: Auto-assigned by Keynote. Manual reorder only in Keynote UI.
 - **"With Previous" timing**: NOT automatable via MCP — only available in Build Order panel

@@ -38,7 +38,9 @@ Shape `background fill type` and `background color` are read-only in AppleScript
 
 - `select_slide` BEFORE `add_build_in` when switching between slides
 - ~6 seconds per element (UI scripting is slow)
-- Keynote must be frontmost with Accessibility permissions
+- Keynote must be frontmost with Accessibility permissions; the build tools pull it to
+  the front themselves and interrupt the user, so ask before running them (see
+  `build-animation-reference.md`)
 - Bullet dot items ("•") should be skipped — leave them always visible as outline
 - Skip empty items at position (0,0) — these are theme placeholders
 - For code-heavy slides, consider only building the explanation column, not individual code lines

@@ -128,7 +128,7 @@ coordinates.
 | "not allowed assistive access" | Accessibility permission missing (build tools only) | System Settings → Privacy & Security → **Accessibility** → enable your terminal/IDE, then restart it |
 | "osascript timed out after 30s" | A modal Keynote dialog (save sheet, "What's New", missing font) is blocking automation | Switch to Keynote and dismiss the dialog; raise `KEYNOTE_MCP_TIMEOUT` for huge decks |
 | Unsplash tools missing from tools/list | `UNSPLASH_KEY` not set | Set it in the MCP client config (opt-in feature) |
-| Build animations fail intermittently | Keynote must be frontmost; UI scripting is timing-sensitive | Retry once; keep Keynote visible and the screen unlocked while builds run |
+| Build animations fail intermittently | Keynote must be frontmost; UI scripting is timing-sensitive | Retry once; keep Keynote visible and the screen unlocked while builds run; close the floating Build Order window if it is open. Builds pull Keynote to the front for every element, so run them when you are not using the machine for something else |
 
 ## Available Tools (62)
 

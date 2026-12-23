@@ -338,7 +338,11 @@ UI-scripting tests take over window focus and keystrokes.
 - Code changes don't apply until the MCP server restarts.
 - TCC permissions attach to the app that launched the server (terminal/IDE),
   not to Python. `./preflight-permissions.sh` walks all grants.
-- `add_build_in` needs Keynote frontmost and an unlocked screen.
+- `add_build_in` needs Keynote frontmost and an unlocked screen. It (and
+  `add_builds_to_slide`) therefore steals focus once per element, which is very
+  annoying for a user doing something else: a session must ask before running
+  builds and batch them. A floating Build Order window breaks them ("Could not
+  find the Animate inspector"): it becomes `window 1`.
 - Check original property values (`get_slide_content`) before modifying
   existing presentations; don't assume defaults.
 - If every Keynote call suddenly times out, the AppleEvent queue is wedged

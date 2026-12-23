@@ -809,7 +809,13 @@ class ContentTools(DocumentTargetedTools):
                     "at it, then restores the Format pane it had to leave. NOTHING A "
                     "BUILD DOES IS VISIBLE IN A RENDER: an exported slide shows the "
                     "final state, so the reply reports what the inspector accepted, "
-                    "not that the animation plays."
+                    "not that the animation plays. STEALS FOCUS: Keynote jumps in front "
+                    "of whatever the user is doing, for about 6 s. Never call it while "
+                    "the user is working on the machine without asking for a moment "
+                    "first; for several elements use add_builds_to_slide once, at a time "
+                    "they agree to, or leave the builds to them. Fails with 'Could not "
+                    "find the Animate inspector' while Keynote's floating Build Order "
+                    "window is open: close it first."
                 ),
                 inputSchema={
                     "type": "object",
@@ -881,7 +887,13 @@ class ContentTools(DocumentTargetedTools):
                     "and an unlocked screen; brings `doc_name`'s window forward first "
                     "and restores the Format pane afterwards. Builds do not show up in "
                     "any export, so the reply reports what the inspector accepted "
-                    "rather than a rendered result."
+                    "rather than a rendered result. "
+"STEALS FOCUS: Keynote jumps in front of whatever the user is doing, for "
+                    "about 6 s per element. Never call it while the user is working on the "
+                    "machine without asking for a moment first: place every element, then "
+                    "add all builds in one batch at a time they agree to, or leave the "
+                    "builds to them. Fails with 'Could not find the Animate inspector' "
+                    "while Keynote's floating Build Order window is open: close it first."
                 ),
                 inputSchema={
                     "type": "object",

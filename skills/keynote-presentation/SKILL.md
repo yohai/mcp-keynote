@@ -125,6 +125,12 @@ add_builds_to_slide(slide_number=N, element_indices="5,7,9,11,13")
 - Auto-skips bullet dot items ("•")
 - Requires Keynote frontmost + Accessibility permissions
 - ~6 seconds per element (UI scripting)
+- **Steals focus, and the user finds it very annoying**: each element pulls Keynote in
+  front of whatever they are doing. Never add builds while the user is working on the
+  machine without asking first. Finish all content, then ask for a moment and add every
+  build in ONE `add_builds_to_slide` call per slide, or leave the builds to the user.
+  Everything else (text, images, move/resize, screenshots, export) runs in the
+  background and is fine at any time. Do not `activate` Keynote yourself either.
 - See `references/build-animation-reference.md` for details
 
 ## Design Principles
