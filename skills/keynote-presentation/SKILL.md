@@ -167,6 +167,10 @@ When adding to an existing deck:
 
 See `references/existing-presentation-guide.md` for patterns.
 
+**When the user edits the deck by hand at the same time** (a talk built over several sessions), read
+`references/hand-edited-deck.md` first: saving, shifting indices, keystrokes landing in the deck, movies,
+copying styled arrows between slides, Magic Move, verifying builds, deck size.
+
 ## Element Management
 
 - Always `get_slide_content` before modifying elements
