@@ -77,7 +77,16 @@ in Keynote. Everything here was tried; the failures are listed with what worked 
   the value, Return. Check the value afterwards.
 - The distance of a Move action is not settable by script. For an exact motion (one bond length) render a
   movie instead.
-- "With Build N" timing (Build Order window) is not scripted: leave it to the user or ask.
+- Your own build loop (works for lines and movies, which the build tools do not take): `set selection to
+  {obj}`, click radio button "Build In" (by `description`) of `radio group 1` of the splitter group, click
+  "Add an Effect", click "Appear" in its popover. Builds are numbered in the order they are added. To remove
+  one, select the object, click "Change", choose "None". If the inspector shows Format, click the toolbar's
+  `first radio button of group 1 of toolbar 1 of w whose description is "Animate"`. Close a floating
+  "Text Color" panel first.
+- "With Build" timing: click "Build Order" in the inspector; the floating window "Build Order" has
+  `table 1 of scroll area 1` (one row per build) and `pop up button 1` (Start: On Click / With Build N /
+  After Build N). `select row i of table`, click the pop-up, click the menu item that starts with
+  "With Build". The window closes itself when the inspector changes.
 - `set_slide_transition(effect="magic_move")` works. Magic Move pairs objects that use the same image file on
   consecutive slides, so a figure glides into its place on the next slide. The target must be the next slide.
 - Builds are invisible in a screenshot. Verify them with a PDF export
