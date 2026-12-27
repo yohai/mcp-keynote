@@ -75,6 +75,12 @@ in Keynote. Everything here was tried; the failures are listed with what worked 
   `scroll area 1 of pop over 1 of button "Add an Effect"` with one button per effect ("Appear", "Rotate", …).
 - Rotate action: text fields with description "Angle" and "Duration"; set with `focused`, cmd-A, keystroke
   the value, Return. Check the value afterwards.
+- Reordering builds: the Build Order table takes a mouse drag only. Post the drag with Quartz events
+  (`uv run --with pyobjc-framework-Quartz`): read the rows' `position`/`size` by accessibility, then mouse down
+  on the row to move, about 25 dragged steps to the top edge of the target row, mouse up, and put the pointer
+  back. A re-added movie's build lands last, so this restores its place.
+- The "Build Order" window can take a few seconds to appear after its button is pressed, and View > "Show/Hide
+  Build Order" can read stale: press once, then poll for the window instead of pressing again.
 - To hold a movie on its first frame until a click: a movie with an Appear build plays as soon as it appears,
   and Format > Movie "Start movie on click" is disabled once it has a build. Put a white rectangle over the
   movie and give the rectangle a Build Out (Disappear) on the click that should start it; the movie shows its
