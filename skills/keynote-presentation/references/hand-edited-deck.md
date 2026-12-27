@@ -75,6 +75,11 @@ in Keynote. Everything here was tried; the failures are listed with what worked 
   `scroll area 1 of pop over 1 of button "Add an Effect"` with one button per effect ("Appear", "Rotate", …).
 - Rotate action: text fields with description "Angle" and "Duration"; set with `focused`, cmd-A, keystroke
   the value, Return. Check the value afterwards.
+- To hold a movie on its first frame until a click: a movie with an Appear build plays as soon as it appears,
+  and Format > Movie "Start movie on click" is disabled once it has a build. Put a white rectangle over the
+  movie and give the rectangle a Build Out (Disappear) on the click that should start it; the movie shows its
+  first frame underneath. (The user's method; a first-frame still under the movie needs z-order changes that
+  scripting could not make: the Arrange menu stayed disabled.)
 - The distance of a Move action is not settable by script. For an exact motion (one bond length) render a
   movie instead.
 - Your own build loop (works for lines and movies, which the build tools do not take): `set selection to
